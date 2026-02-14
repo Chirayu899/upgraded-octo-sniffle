@@ -33,8 +33,8 @@
                 </div>
                 <div class="flex items-center gap-4">
                     <div id="user-menu" class="hidden flex items-center gap-3">
-                        <span class="text-sm font-bold text-indigo-600" id="nav-username">User</span>
-                        <button onclick="logout()" class="text-gray-500 hover:text-red-500 text-sm"><i class="fa-solid fa-sign-out-alt"></i></button>
+                        <span class="text-sm font-bold text-indigo-600 bg-indigo-50 px-3 py-1 rounded-full" id="nav-username">User</span>
+                        <button onclick="logout()" class="text-gray-500 hover:text-red-500 text-sm" title="ออกจากระบบ"><i class="fa-solid fa-right-from-bracket"></i></button>
                     </div>
                     <div id="guest-menu" class="flex gap-2">
                         <button onclick="openAuthModal('login')" class="text-gray-600 hover:text-indigo-600 font-medium text-sm">เข้าสู่ระบบ</button>
@@ -59,7 +59,7 @@
             <h2 class="text-2xl font-bold text-gray-800"><i class="fa-solid fa-tags text-indigo-500 me-2"></i>เลือกสินค้า</h2>
             
             <div class="flex flex-wrap justify-center gap-2" id="category-btns">
-                <button onclick="filterProducts('all')" class="cat-btn active px-4 py-1.5 rounded-full bg-gray-900 text-white text-sm transition">ทั้งหมด</button>
+                <button onclick="filterProducts('all')" class="cat-btn active px-4 py-1.5 rounded-full bg-gray-900 text-white text-sm transition shadow-sm">ทั้งหมด</button>
                 <button onclick="filterProducts('movie')" class="cat-btn px-4 py-1.5 rounded-full bg-white text-gray-600 hover:bg-indigo-50 text-sm border transition">ดูหนัง</button>
                 <button onclick="filterProducts('music')" class="cat-btn px-4 py-1.5 rounded-full bg-white text-gray-600 hover:bg-indigo-50 text-sm border transition">ฟังเพลง</button>
                 <button onclick="filterProducts('work')" class="cat-btn px-4 py-1.5 rounded-full bg-white text-gray-600 hover:bg-indigo-50 text-sm border transition">ทำงาน</button>
@@ -77,9 +77,9 @@
                 <table class="w-full text-left text-sm text-gray-600">
                     <thead class="bg-gray-50 text-gray-900 font-bold border-b">
                         <tr>
-                            <th class="p-3">สินค้า</th>
+                            <th class="p-3 rounded-tl-lg">สินค้า</th>
                             <th class="p-3">รหัส (Code)</th>
-                            <th class="p-3 text-right">ดำเนินการ</th>
+                            <th class="p-3 text-right rounded-tr-lg">ดำเนินการ</th>
                         </tr>
                     </thead>
                     <tbody id="history-table-body"></tbody>
@@ -103,13 +103,19 @@
             <button onclick="closeAuthModal()" class="absolute top-4 right-4 text-gray-400 hover:text-gray-600"><i class="fa-solid fa-times"></i></button>
             <h2 class="text-2xl font-bold text-center mb-6 text-gray-800" id="authTitle">เข้าสู่ระบบ</h2>
             <div class="space-y-4">
-                <input type="text" id="usernameInput" class="w-full px-4 py-2 border rounded-lg bg-gray-50" placeholder="ชื่อผู้ใช้">
-                <input type="password" id="passwordInput" class="w-full px-4 py-2 border rounded-lg bg-gray-50" placeholder="รหัสผ่าน">
-                <button id="authSubmitBtn" class="w-full bg-indigo-600 text-white py-2 rounded-lg font-bold hover:bg-indigo-700 mt-2">เข้าสู่ระบบ</button>
+                <div>
+                    <label class="text-xs text-gray-500 ml-1">Username</label>
+                    <input type="text" id="usernameInput" class="w-full px-4 py-2 border rounded-lg bg-gray-50 focus:outline-none focus:ring-2 focus:ring-indigo-500" placeholder="ตั้งชื่อผู้ใช้">
+                </div>
+                <div>
+                    <label class="text-xs text-gray-500 ml-1">Password</label>
+                    <input type="password" id="passwordInput" class="w-full px-4 py-2 border rounded-lg bg-gray-50 focus:outline-none focus:ring-2 focus:ring-indigo-500" placeholder="ตั้งรหัสผ่าน">
+                </div>
+                <button id="authSubmitBtn" class="w-full bg-indigo-600 text-white py-2.5 rounded-lg font-bold hover:bg-indigo-700 mt-2 transition shadow-lg shadow-indigo-200">เข้าสู่ระบบ</button>
             </div>
             <div class="mt-4 text-center text-sm text-gray-500">
                 <span id="authSwitchText">ยังไม่มีบัญชี?</span>
-                <button onclick="toggleAuthMode()" class="text-indigo-600 font-bold ml-1" id="authSwitchBtn">สมัครสมาชิก</button>
+                <button onclick="toggleAuthMode()" class="text-indigo-600 font-bold ml-1 hover:underline" id="authSwitchBtn">สมัครสมาชิก</button>
             </div>
         </div>
     </div>
@@ -137,34 +143,51 @@
                         </div>
                     </div>
                     <div class="mb-6">
-                        <label class="block text-sm font-medium text-gray-700 mb-2">แนบสลิป</label>
-                        <div class="border-2 border-dashed border-gray-300 rounded-xl p-4 text-center cursor-pointer" onclick="document.getElementById('slipInput').click()">
+                        <label class="block text-sm font-medium text-gray-700 mb-2">แนบสลิปการโอน</label>
+                        <div class="border-2 border-dashed border-gray-300 rounded-xl p-4 text-center cursor-pointer hover:bg-gray-50 transition" onclick="document.getElementById('slipInput').click()">
                             <input type="file" id="slipInput" class="hidden" accept="image/*" onchange="previewSlip(this)">
-                            <div id="uploadPlaceholder"><i class="fa-solid fa-cloud-upload-alt text-3xl text-gray-400 mb-2"></i><p class="text-xs text-gray-500">คลิกอัปโหลด</p></div>
-                            <img id="slipPreview" class="hidden w-full h-32 object-cover rounded-lg mx-auto" />
+                            <div id="uploadPlaceholder">
+                                <i class="fa-solid fa-cloud-upload-alt text-3xl text-gray-400 mb-2"></i>
+                                <p class="text-xs text-gray-500">คลิกเพื่ออัปโหลดรูปภาพ</p>
+                            </div>
+                            <img id="slipPreview" class="hidden w-full h-32 object-cover rounded-lg mx-auto shadow-md" />
                         </div>
                     </div>
-                    <button onclick="confirmPayment()" class="w-full bg-indigo-600 text-white py-3 rounded-xl hover:bg-indigo-700 font-bold shadow-lg">ยืนยันการโอนเงิน</button>
+                    <button onclick="confirmPayment()" class="w-full bg-indigo-600 text-white py-3 rounded-xl hover:bg-indigo-700 font-bold shadow-lg transition transform hover:-translate-y-1">ยืนยันการโอนเงิน</button>
                 </div>
+                
                 <div id="loadingStep" class="hidden text-center py-10">
                     <div class="w-16 h-16 border-4 border-indigo-200 border-t-indigo-600 rounded-full animate-spin mx-auto mb-4"></div>
-                    <h3 class="text-xl font-bold text-gray-800">กำลังตรวจสอบ...</h3>
+                    <h3 class="text-xl font-bold text-gray-800">กำลังตรวจสอบยอดเงิน...</h3>
+                    <p class="text-sm text-gray-500">กรุณารอสักครู่ ระบบกำลังทำงานอัตโนมัติ</p>
                 </div>
+
                 <div id="successStep" class="hidden text-center">
-                    <div class="w-20 h-20 bg-green-100 rounded-full flex items-center justify-center mx-auto mb-4 animate-bounce"><i class="fa-solid fa-check text-green-500 text-4xl"></i></div>
-                    <h3 class="text-2xl font-bold text-gray-900 mb-2">สำเร็จ!</h3>
-                    <div class="bg-gray-100 p-4 rounded-lg border border-dashed border-gray-400 mb-6"><p class="font-mono text-xl font-bold text-indigo-600 break-all select-all" id="finalCode">LOADING...</p></div>
-                    <button onclick="closeModal()" class="w-full bg-gray-900 text-white py-3 rounded-xl font-bold">ตกลง</button>
+                    <div class="w-20 h-20 bg-green-100 rounded-full flex items-center justify-center mx-auto mb-4 animate-bounce">
+                        <i class="fa-solid fa-check text-green-500 text-4xl"></i>
+                    </div>
+                    <h3 class="text-2xl font-bold text-gray-900 mb-2">ชำระเงินสำเร็จ!</h3>
+                    <p class="text-gray-500 text-sm mb-4">ขอบคุณที่ใช้บริการ นี่คือรหัสของคุณ</p>
+                    <div class="bg-gray-800 p-4 rounded-lg border border-gray-700 mb-6 relative group">
+                        <p class="font-mono text-xl font-bold text-green-400 break-all select-all tracking-wider" id="finalCode">LOADING...</p>
+                        <div class="text-xs text-gray-400 mt-2">กดที่รหัสเพื่อคัดลอก</div>
+                    </div>
+                    <button onclick="closeModal()" class="w-full bg-gray-900 text-white py-3 rounded-xl font-bold hover:bg-black transition">ตกลง</button>
                 </div>
             </div>
         </div>
     </div>
 
     <script>
-        // DATA SETUP
-        const STORE_CONFIG = { promptPayID: "0891234567", bankName: "กสิกรไทย", accountNo: "123-2-45678-9", accountName: "นาย พรีเมี่ยม" };
+        // --- CONFIGURATION ---
+        const STORE_CONFIG = {
+            promptPayID: "0891234567", // ใส่เบอร์พร้อมเพย์ที่นี่
+            bankName: "กสิกรไทย",
+            accountNo: "123-2-45678-9",
+            accountName: "นาย พรีเมี่ยม"
+        };
         
-        // เพิ่ม category ให้สินค้า
+        // ข้อมูลสินค้า
         const products = [
             { id: 1, name: "Youtube Premium", price: 39, category: "movie", img: "https://upload.wikimedia.org/wikipedia/commons/e/e1/Logo_of_YouTube_%282015-2017%29.svg", stock: 99, color: "bg-red-50" },
             { id: 2, name: "Netflix 4K Ultra", price: 99, category: "movie", img: "https://upload.wikimedia.org/wikipedia/commons/0/08/Netflix_2015_logo.svg", stock: 15, color: "bg-black" },
@@ -180,33 +203,47 @@
         let currentUser = null;
         let authMode = 'login';
 
+        // --- CORE FUNCTIONS ---
         window.onload = function() {
-            renderProducts('all'); // เริ่มต้นโชว์ทั้งหมด
+            // 1. แสดงสินค้าทันที (Guest ก็เห็น)
+            renderProducts('all'); 
+            
+            // 2. ตั้งค่าข้อมูลธนาคาร
             document.getElementById('bankName').innerText = STORE_CONFIG.bankName;
             document.getElementById('bankAcc').innerText = STORE_CONFIG.accountNo;
             document.getElementById('accName').innerText = STORE_CONFIG.accountName;
 
+            // 3. ตรวจสอบ Login (ถ้าเคย Login ไว้ให้จำค่า)
             const storedUser = localStorage.getItem('currentUser');
-            if (storedUser) { loginSuccess(storedUser); } else { updateNavState(); }
+            if (storedUser) { 
+                loginSuccess(storedUser); 
+            } else { 
+                updateNavState(); // สถานะ Guest
+            }
 
-            // เริ่มรัน Notification หลอกๆ
+            // 4. เริ่มระบบแจ้งเตือนปลอม
             startFakeNotifications();
         };
 
-        // --- FEATURE 1: FILTER LOGIC ---
-        function filterProducts(category) {
+        function renderProducts(category) {
+            // ปรับสีปุ่ม Filter
             const btns = document.querySelectorAll('.cat-btn');
             btns.forEach(btn => {
                 btn.classList.remove('bg-gray-900', 'text-white');
                 btn.classList.add('bg-white', 'text-gray-600');
-                if(btn.innerText.includes(category === 'all' ? 'ทั้งหมด' : (category === 'movie' ? 'หนัง' : (category === 'music' ? 'เพลง' : 'ทำงาน')))) {
+                // เช็คว่าปุ่มไหนถูกกด
+                let btnCat = btn.innerText.includes('ทั้งหมด') ? 'all' : 
+                             (btn.innerText.includes('หนัง') ? 'movie' : 
+                             (btn.innerText.includes('เพลง') ? 'music' : 'work'));
+                
+                if(btnCat === category) {
                     btn.classList.remove('bg-white', 'text-gray-600');
                     btn.classList.add('bg-gray-900', 'text-white');
                 }
             });
 
+            // กรองสินค้า
             const filtered = category === 'all' ? products : products.filter(p => p.category === category);
-            
             const container = document.getElementById('product-container');
             container.innerHTML = '';
             
@@ -215,6 +252,7 @@
                 return;
             }
 
+            // สร้าง HTML สินค้าแต่ละชิ้น
             filtered.forEach(p => {
                 const card = `
                     <div class="bg-white rounded-2xl shadow-sm hover:shadow-xl transition duration-300 border border-gray-100 overflow-hidden group flex flex-col h-full">
@@ -223,11 +261,13 @@
                             <div class="absolute top-3 right-3 bg-white/90 backdrop-blur px-2 py-1 rounded-md text-xs font-bold text-gray-600 shadow-sm border">เหลือ ${p.stock}</div>
                         </div>
                         <div class="p-5 flex-grow flex flex-col justify-between">
-                            <div><h3 class="font-bold text-lg text-gray-900 mb-1 leading-tight">${p.name}</h3>
-                            <p class="text-xs text-gray-400 mb-3"><i class="fa-solid fa-shield-alt text-indigo-500"></i> ประกันตลอดชีพ</p></div>
+                            <div>
+                                <h3 class="font-bold text-lg text-gray-900 mb-1 leading-tight">${p.name}</h3>
+                                <p class="text-xs text-gray-400 mb-3"><i class="fa-solid fa-shield-alt text-indigo-500"></i> ประกันตลอดชีพ</p>
+                            </div>
                             <div class="flex justify-between items-center mt-2">
                                 <span class="text-2xl font-bold text-indigo-600">฿${p.price}</span>
-                                <button onclick="checkAuthAndBuy(${p.id})" class="bg-gray-900 text-white px-4 py-2 rounded-lg text-sm hover:bg-indigo-600 transition shadow-md">ซื้อเลย</button>
+                                <button onclick="checkAuthAndBuy(${p.id})" class="bg-gray-900 text-white px-4 py-2 rounded-lg text-sm hover:bg-indigo-600 transition shadow-md transform active:scale-95">ซื้อเลย</button>
                             </div>
                         </div>
                     </div>`;
@@ -235,17 +275,183 @@
             });
         }
 
-        // --- FEATURE 2: REPORT ISSUE ---
-        function reportIssue(code) {
-            // ในระบบจริงต้องส่งข้อมูลไปหลังบ้าน
-            alert(`แจ้งปัญหาเรียบร้อย!\nรหัสสินค้า: ${code}\nแอดมินจะติดต่อกลับทางข้อความภายใน 5 นาที`);
+        // --- AUTH SYSTEM ---
+        function checkAuthAndBuy(id) {
+            if(!currentUser) {
+                // ถ้ายังไม่ login ให้เปิดหน้าต่าง login
+                // alert('กรุณาเข้าสู่ระบบก่อนซื้อสินค้าครับ');
+                openAuthModal('login');
+                return;
+            }
+            // ถ้า login แล้ว ให้ไปจ่ายเงิน
+            openPaymentModal(id);
+        }
+
+        function openAuthModal(mode) {
+            authMode = mode;
+            updateAuthUI();
+            const modal = document.getElementById('authModal');
+            modal.classList.remove('hidden');
+            modal.classList.add('flex');
+            setTimeout(() => { modal.classList.remove('opacity-0'); }, 10);
+        }
+
+        function closeAuthModal() {
+            const modal = document.getElementById('authModal');
+            modal.classList.add('opacity-0');
+            setTimeout(() => { 
+                modal.classList.add('hidden'); 
+                modal.classList.remove('flex');
+            }, 300);
+        }
+
+        function toggleAuthMode() {
+            authMode = authMode === 'login' ? 'register' : 'login';
+            updateAuthUI();
+        }
+
+        function updateAuthUI() {
+            const isLogin = authMode === 'login';
+            document.getElementById('authTitle').innerText = isLogin ? 'เข้าสู่ระบบ' : 'สมัครสมาชิก';
+            document.getElementById('authSubmitBtn').innerText = isLogin ? 'เข้าสู่ระบบ' : 'สมัครสมาชิก';
+            document.getElementById('authSubmitBtn').onclick = isLogin ? performLogin : performRegister;
+            document.getElementById('authSwitchText').innerText = isLogin ? 'ยังไม่มีบัญชี?' : 'มีบัญชีแล้ว?';
+            document.getElementById('authSwitchBtn').innerText = isLogin ? 'สมัครสมาชิก' : 'เข้าสู่ระบบ';
+            
+            // Clear inputs
+            document.getElementById('usernameInput').value = '';
+            document.getElementById('passwordInput').value = '';
+        }
+
+        function performRegister() {
+            const u = document.getElementById('usernameInput').value;
+            const p = document.getElementById('passwordInput').value;
+            if(!u || !p) return alert('กรุณากรอกข้อมูลให้ครบถ้วน');
+            
+            const db = JSON.parse(localStorage.getItem('usersDB')) || {};
+            if(db[u]) return alert('ชื่อผู้ใช้นี้มีคนใช้แล้ว');
+            
+            db[u] = p;
+            localStorage.setItem('usersDB', JSON.stringify(db));
+            alert('สมัครสมาชิกสำเร็จ! กรุณาเข้าสู่ระบบ');
+            toggleAuthMode();
+        }
+
+        function performLogin() {
+            const u = document.getElementById('usernameInput').value;
+            const p = document.getElementById('passwordInput').value;
+            const db = JSON.parse(localStorage.getItem('usersDB')) || {};
+            
+            if(db[u] === p) {
+                loginSuccess(u);
+                closeAuthModal();
+            } else {
+                alert('ชื่อผู้ใช้หรือรหัสผ่านไม่ถูกต้อง');
+            }
+        }
+
+        function loginSuccess(u) {
+            currentUser = u;
+            localStorage.setItem('currentUser', u);
+            updateNavState();
+            renderHistory();
+        }
+
+        function logout() {
+            currentUser = null;
+            localStorage.removeItem('currentUser');
+            updateNavState();
+            location.reload();
+        }
+
+        function updateNavState() {
+            const loggedIn = !!currentUser;
+            document.getElementById('user-menu').classList.toggle('hidden', !loggedIn);
+            document.getElementById('guest-menu').classList.toggle('hidden', loggedIn);
+            document.getElementById('history-section').classList.toggle('hidden', !loggedIn);
+            if(loggedIn) document.getElementById('nav-username').innerText = currentUser;
+        }
+
+        // --- PAYMENT & HISTORY ---
+        function openPaymentModal(id) {
+            currentProduct = products.find(p => p.id === id);
+            document.getElementById('paymentPrice').innerText = '฿' + currentProduct.price;
+            document.getElementById('paymentProductName').innerText = currentProduct.name;
+            document.getElementById('qrImage').src = `https://promptpay.io/${STORE_CONFIG.promptPayID}/${currentProduct.price}.png`;
+            
+            document.getElementById('paymentStep').classList.remove('hidden');
+            document.getElementById('loadingStep').classList.add('hidden');
+            document.getElementById('successStep').classList.add('hidden');
+            
+            const modal = document.getElementById('mainModal');
+            modal.classList.remove('hidden');
+            modal.classList.add('flex');
+            setTimeout(() => modal.classList.remove('opacity-0'), 10);
+
+            document.getElementById('slipInput').value = '';
+            document.getElementById('slipPreview').classList.add('hidden');
+            document.getElementById('uploadPlaceholder').classList.remove('hidden');
+        }
+
+        function closeModal() {
+            const modal = document.getElementById('mainModal');
+            modal.classList.add('opacity-0');
+            setTimeout(() => { 
+                modal.classList.add('hidden'); 
+                modal.classList.remove('flex');
+                renderHistory();
+            }, 300);
+        }
+
+        function previewSlip(input) {
+            if(input.files[0]) {
+                const reader = new FileReader();
+                reader.onload = e => {
+                    document.getElementById('slipPreview').src = e.target.result;
+                    document.getElementById('slipPreview').classList.remove('hidden');
+                    document.getElementById('uploadPlaceholder').classList.add('hidden');
+                };
+                reader.readAsDataURL(input.files[0]);
+            }
+        }
+
+        function confirmPayment() {
+            if(!document.getElementById('slipInput').files[0]) return alert('กรุณาแนบสลิปการโอนเงินก่อนครับ');
+            
+            document.getElementById('paymentStep').classList.add('hidden');
+            document.getElementById('loadingStep').classList.remove('hidden');
+            
+            // จำลองการตรวจสอบสลิป 2 วินาที
+            setTimeout(() => {
+                const code = currentProduct.name.includes('Netflix') ? 'NETFLIX: user@mail.com | pass1234' : 
+                             (currentProduct.name.includes('Youtube') ? 'INVITE-LINK: bit.ly/premium-yt-' + Date.now().toString().slice(-4) : 
+                             'KEY-' + Date.now().toString().slice(-6).toUpperCase());
+                
+                savePurchase(currentProduct, code);
+                
+                document.getElementById('loadingStep').classList.add('hidden');
+                document.getElementById('successStep').classList.remove('hidden');
+                document.getElementById('finalCode').innerText = code;
+            }, 2000);
+        }
+
+        function savePurchase(p, code) {
+            const key = `purchaseHistory_${currentUser}`;
+            const history = JSON.parse(localStorage.getItem(key)) || [];
+            history.unshift({
+                productName: p.name,
+                price: p.price,
+                code: code,
+                date: new Date().toLocaleString('th-TH')
+            });
+            localStorage.setItem(key, JSON.stringify(history));
         }
 
         function renderHistory() {
             if (!currentUser) return;
             const historyBody = document.getElementById('history-table-body');
-            const userHistoryKey = `purchaseHistory_${currentUser}`;
-            const history = JSON.parse(localStorage.getItem(userHistoryKey)) || [];
+            const key = `purchaseHistory_${currentUser}`;
+            const history = JSON.parse(localStorage.getItem(key)) || [];
 
             if (history.length === 0) {
                 historyBody.innerHTML = `<tr><td colspan="3" class="p-6 text-center text-gray-400">ยังไม่มีประวัติการซื้อ</td></tr>`;
@@ -260,9 +466,9 @@
                             <div class="font-bold text-gray-800">${item.productName}</div>
                             <div class="text-xs text-gray-500">${item.date}</div>
                         </td>
-                        <td class="p-3 font-mono text-green-600 select-all cursor-pointer" onclick="copyCode('${item.code}')">${item.code}</td>
+                        <td class="p-3 font-mono text-green-600 select-all cursor-pointer bg-gray-50 rounded" onclick="navigator.clipboard.writeText('${item.code}'); alert('คัดลอกแล้ว')">${item.code}</td>
                         <td class="p-3 text-right">
-                            <button onclick="reportIssue('${item.code}')" class="text-xs bg-red-50 text-red-600 px-2 py-1 rounded hover:bg-red-100 transition">
+                            <button onclick="alert('แจ้งปัญหา: ${item.code}\\nแอดมินรับทราบแล้ว')" class="text-xs bg-red-50 text-red-600 px-2 py-1 rounded hover:bg-red-100 transition">
                                 <i class="fa-solid fa-circle-exclamation"></i> แจ้งปัญหา
                             </button>
                         </td>
@@ -271,110 +477,30 @@
             });
         }
 
-        // --- FEATURE 3: FAKE NOTIFICATIONS ---
+        // --- EXTRAS ---
         function startFakeNotifications() {
-            const fakeUsers = ['user099', 'somchai_k', 'noname_z', 'pro_gamer', 'lisa_fan', 'mike_t'];
-            const fakeItems = ['Netflix', 'Youtube', 'Spotify', 'Canva', 'Disney+'];
+            const fakeUsers = ['game_za007', 'nong_ploy', 'user9981', 'pro_player', 'lisa_fanclub', 'mike_kung'];
+            const fakeItems = ['Netflix 4K', 'Youtube Premium', 'Spotify', 'Canva Pro', 'Disney+'];
             
             setInterval(() => {
-                // Randomly show notification
                 const show = Math.random() > 0.5;
                 const el = document.getElementById('fake-notify');
                 
                 if(show) {
                     const u = fakeUsers[Math.floor(Math.random() * fakeUsers.length)];
                     const i = fakeItems[Math.floor(Math.random() * fakeItems.length)];
-                    document.getElementById('notify-user').innerText = u.substring(0,3) + '***';
+                    document.getElementById('notify-user').innerText = u;
                     document.getElementById('notify-item').innerText = i;
                     
-                    el.classList.remove('translate-y-32'); // slide up
-                    setTimeout(() => {
-                        el.classList.add('translate-y-32'); // slide down
-                    }, 4000);
+                    el.classList.remove('translate-y-32'); 
+                    setTimeout(() => { el.classList.add('translate-y-32'); }, 4000);
                 }
-            }, 8000); // ทุก 8 วินาที
+            }, 8000);
         }
 
-        // --- AUTH SYSTEM (ย่อ) ---
-        function openAuthModal(mode) { authMode = mode; updateAuthUI(); document.getElementById('authModal').classList.remove('hidden', 'opacity-0'); document.getElementById('authModal').classList.add('flex'); }
-        function closeAuthModal() { document.getElementById('authModal').classList.add('hidden'); document.getElementById('authModal').classList.remove('flex'); }
-        function toggleAuthMode() { authMode = authMode === 'login' ? 'register' : 'login'; updateAuthUI(); }
-        function updateAuthUI() { 
-            const isLogin = authMode === 'login';
-            document.getElementById('authTitle').innerText = isLogin ? 'เข้าสู่ระบบ' : 'สมัครสมาชิก';
-            document.getElementById('authSubmitBtn').innerText = isLogin ? 'เข้าสู่ระบบ' : 'สมัครสมาชิก';
-            document.getElementById('authSubmitBtn').onclick = isLogin ? performLogin : performRegister;
-            document.getElementById('authSwitchText').innerText = isLogin ? 'ยังไม่มีบัญชี?' : 'มีบัญชีแล้ว?';
-            document.getElementById('authSwitchBtn').innerText = isLogin ? 'สมัครสมาชิก' : 'เข้าสู่ระบบ';
+        function filterProducts(category) {
+            renderProducts(category);
         }
-        function performRegister() {
-            const u = document.getElementById('usernameInput').value;
-            const p = document.getElementById('passwordInput').value;
-            if(!u || !p) return alert('กรอกข้อมูลให้ครบ');
-            const db = JSON.parse(localStorage.getItem('usersDB')) || {};
-            if(db[u]) return alert('ชื่อซ้ำ');
-            db[u] = p; localStorage.setItem('usersDB', JSON.stringify(db));
-            alert('สมัครเสร็จสิ้น'); toggleAuthMode();
-        }
-        function performLogin() {
-            const u = document.getElementById('usernameInput').value;
-            const p = document.getElementById('passwordInput').value;
-            const db = JSON.parse(localStorage.getItem('usersDB')) || {};
-            if(db[u] === p) { loginSuccess(u); closeAuthModal(); } else alert('ผิดพลาด');
-        }
-        function loginSuccess(u) { currentUser = u; localStorage.setItem('currentUser', u); updateNavState(); renderHistory(); }
-        function logout() { currentUser = null; localStorage.removeItem('currentUser'); updateNavState(); location.reload(); }
-        function updateNavState() {
-            const loggedIn = !!currentUser;
-            document.getElementById('user-menu').classList.toggle('hidden', !loggedIn);
-            document.getElementById('guest-menu').classList.toggle('hidden', loggedIn);
-            document.getElementById('history-section').classList.toggle('hidden', !loggedIn);
-            if(loggedIn) document.getElementById('nav-username').innerText = currentUser;
-        }
-
-        // --- PAYMENT SYSTEM (ย่อ) ---
-        function checkAuthAndBuy(id) { if(!currentUser) { alert('กรุณาเข้าสู่ระบบ'); openAuthModal('login'); return; } openPaymentModal(id); }
-        function openPaymentModal(id) {
-            currentProduct = products.find(p => p.id === id);
-            document.getElementById('paymentPrice').innerText = '฿' + currentProduct.price;
-            document.getElementById('paymentProductName').innerText = currentProduct.name;
-            document.getElementById('qrImage').src = `https://promptpay.io/${STORE_CONFIG.promptPayID}/${currentProduct.price}.png`;
-            document.getElementById('paymentStep').classList.remove('hidden');
-            document.getElementById('successStep').classList.add('hidden');
-            document.getElementById('mainModal').classList.remove('hidden');
-            document.getElementById('mainModal').classList.add('flex');
-            // reset slip ui
-            document.getElementById('slipInput').value = '';
-            document.getElementById('slipPreview').classList.add('hidden');
-            document.getElementById('uploadPlaceholder').classList.remove('hidden');
-        }
-        function closeModal() { document.getElementById('mainModal').classList.add('hidden'); document.getElementById('mainModal').classList.remove('flex'); renderHistory(); }
-        function previewSlip(input) {
-            if(input.files[0]) {
-                const reader = new FileReader();
-                reader.onload = e => { document.getElementById('slipPreview').src = e.target.result; document.getElementById('slipPreview').classList.remove('hidden'); document.getElementById('uploadPlaceholder').classList.add('hidden'); };
-                reader.readAsDataURL(input.files[0]);
-            }
-        }
-        function confirmPayment() {
-            if(!document.getElementById('slipInput').files[0]) return alert('แนบสลิปด้วยครับ');
-            document.getElementById('paymentStep').classList.add('hidden');
-            document.getElementById('loadingStep').classList.remove('hidden');
-            setTimeout(() => {
-                const code = currentProduct.name.includes('Netflix') ? 'NETFLIX-ID: pass1234' : 'PREMIUM-CODE-' + Date.now().toString().slice(-4);
-                savePurchase(currentProduct, code);
-                document.getElementById('loadingStep').classList.add('hidden');
-                document.getElementById('successStep').classList.remove('hidden');
-                document.getElementById('finalCode').innerText = code;
-            }, 2000);
-        }
-        function savePurchase(p, code) {
-            const key = `purchaseHistory_${currentUser}`;
-            const history = JSON.parse(localStorage.getItem(key)) || [];
-            history.unshift({ productName: p.name, price: p.price, code: code, date: new Date().toLocaleTimeString('th-TH') });
-            localStorage.setItem(key, JSON.stringify(history));
-        }
-        function copyCode(c) { navigator.clipboard.writeText(c); alert('คัดลอกแล้ว'); }
     </script>
 </body>
 </html>
